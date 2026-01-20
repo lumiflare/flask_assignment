@@ -1,0 +1,41 @@
+<html lang="ja">
+  <head>
+    <meta charset="UTF-8">
+    <title>アーティスト検索</title>
+  </head>
+  <body>
+    <h1>アーティスト検索</h1>
+
+    <p>
+      <form method="GET" action="{{url_for('artist_search')}}">
+        アーティスト名: <input type="text" name="keyword" value="{{keyword}}"><br>
+        <input type="submit" value="検索">
+      </form>
+    </p>
+
+    {% if keyword %}
+    <p>
+      検索キーワード: {{keyword}}
+    </p>
+    {% endif %}
+
+    {% if artists %}
+    <p>
+      {{artists|length}}件のアーティストが見つかりました
+    </p>
+    {% for artist in artists %}
+    <p>
+      <a href="{{url_for('artist_list', id=artist.id)}}">{{artist.name}}</a>
+    </p>
+    {% endfor %}
+    {% else %}
+    <p>
+      該当するアーティストがありません
+    </p>
+    {% endif %}
+
+    <p>
+      <a href="{{url_for('index')}}">ホームへ戻る</a>
+    </p>
+  </body>
+</html>

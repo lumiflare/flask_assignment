@@ -1,0 +1,93 @@
+<html lang="ja">
+  <head>
+    <meta charset="UTF-8">
+    <title>アニメ詳細 - {{anime.title}}</title>
+  </head>
+  <body>
+    <h1>アニメ詳細</h1>
+
+    <h2>基本情報</h2>
+    <p>
+      作品名: {{anime.title}}<br>
+      制作会社: {{anime.company_name}}<br>
+      評価: {{anime.rating}}
+    </p>
+
+    <h2>詳細タグ</h2>
+    <p>
+      ジャンル:
+      {% if genres %}
+        {% for genre in genres %}
+            <a href="{{ url_for('genre_list',id=genre.id) }}">{{genre.name}}</a>
+            {% if not loop.last %}, {% endif %}
+        {% endfor %}
+      {% else %}
+        （未設定）
+      {% endif %}
+      <br>
+      原作種別:
+      {% if anime.original_type %}
+          <a href="{{ url_for('original_type_list',type=anime.original_type) }}">{{anime.original_type}}</a>
+      {% else %}
+        オリジナル
+      {% endif %}
+    </p>
+
+    <h2>あらすじ</h2>
+    <p>
+      {{anime.synopsis}}
+    </p>
+
+    <h2>原作情報</h2>
+    <p>
+      {% if anime.original_author %}
+      原作者名: {{anime.original_author}}<br>
+      連載開始年: {{anime.original_start_year}}年
+      {% else %}
+      オリジナル作品のため原作情報はありません
+      {% endif %}
+    </p>
+
+    <h2>主題歌情報</h2>
+    <p>
+      OP曲名: {{anime.theme_song}}<br>
+      アーティスト名:
+      {% if anime.artist_name %}
+        <a href="{{url_for('artist_list', id=anime.artist_id)}}">{{anime.artist_name}}</a>
+        {% if members %}
+        <br>
+        メンバー:
+        {% for member in members %}
+        {{member.name}}{% if not loop.last %}, {% endif %}
+        {% endfor %}
+        {% endif %}
+      {% else %}
+        （不明）
+      {% endif %}
+    </p>
+
+    <h2>視聴方法</h2>
+    {% if broadcast_media %}
+    <table>
+      <tr>
+        <th>放送媒体名</th>
+        <th>利用料金</th>
+      </tr>
+      {% for media in broadcast_media %}
+      <tr>
+        <td>{{media.name}}</td>
+        <td>{{media.fee}}円/月</td>
+      </tr>
+      {% endfor %}
+    </table>
+    {% else %}
+    <p>
+      視聴可能な配信サービスがありません
+    </p>
+    {% endif %}
+
+    <p>
+      <a href="{{url_for('index')}}">ホームへ戻る</a>
+    </p>
+  </body>
+</html>

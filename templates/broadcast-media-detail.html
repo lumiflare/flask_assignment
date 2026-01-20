@@ -1,0 +1,40 @@
+<html lang="ja">
+  <head>
+    <meta charset="UTF-8">
+    <title>配信作品一覧 - {{media.name}}</title>
+  </head>
+  <body>
+    <h1>{{media.name}} - 配信作品一覧</h1>
+
+    <p>
+      月額利用料金: {{media.fee}}円
+    </p>
+
+    {% if anime_list %}
+    <p>
+      配信中の作品: {{anime_list|length}}作品
+    </p>
+    <table>
+      <tr>
+        <th>タイトル</th>
+        <th>評価</th>
+      </tr>
+      {% for anime in anime_list %}
+      <tr>
+        <td><a href="{{url_for('anime_detail', id=anime.id)}}">{{anime.title}}</a></td>
+        <td>{{anime.rating}}</td>
+      </tr>
+      {% endfor %}
+    </table>
+    {% else %}
+    <p>
+      配信中の作品がありません
+    </p>
+    {% endif %}
+
+    <p>
+      <a href="{{url_for('broadcast_media_list')}}">配信サービス一覧へ戻る</a><br>
+      <a href="{{url_for('index')}}">ホームへ戻る</a>
+    </p>
+  </body>
+</html>

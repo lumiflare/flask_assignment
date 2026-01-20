@@ -1,0 +1,51 @@
+<html lang="ja">
+  <head>
+    <meta charset="UTF-8">
+    <title>アーティスト - {{artist.name}}</title>
+  </head>
+  <body>
+    <h1>アーティスト情報</h1>
+
+    <h2>{{artist.name}}</h2>
+
+    {% if parent_artist %}
+    <p>
+      所属グループ: <a href="{{url_for('artist_list', id=parent_artist.id)}}">{{parent_artist.name}}</a>
+    </p>
+    {% endif %}
+
+    {% if members %}
+    <h3>メンバー</h3>
+    <p>
+      {% for member in members %}
+      <a href="{{url_for('artist_list', id=member.id)}}">{{member.name}}</a>{% if not loop.last %}, {% endif %}
+      {% endfor %}
+    </p>
+    {% endif %}
+
+    <h3>担当楽曲一覧</h3>
+    {% if songs %}
+    <table>
+      <tr>
+        <th>曲名</th>
+        <th>担当アニメ作品名</th>
+      </tr>
+      {% for song in songs %}
+      <tr>
+        <td>{{song.theme_song}}</td>
+        <td><a href="{{url_for('anime_detail', id=song.anime_id)}}">{{song.anime_title}}</a></td>
+      </tr>
+      {% endfor %}
+    </table>
+    {% else %}
+    <p>
+      担当楽曲がありません
+    </p>
+    {% endif %}
+
+    <p>
+      <a href="{{url_for('artist_search')}}">アーティスト検索へ戻る</a><br>
+      <a href="{{url_for('index')}}">ホームへ戻る</a>
+    </p>
+  </body>
+</html>

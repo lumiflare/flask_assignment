@@ -1,0 +1,57 @@
+<html lang="ja">
+  <head>
+    <meta charset="UTF-8">
+    <title>アニメデータベース - ホーム</title>
+  </head>
+  <body>
+    <h1>アニメデータベース</h1>
+
+    <h2>アニメ検索</h2>
+    <p>
+      <form method="GET" action="{{url_for('search')}}">
+        キーワード: <input type="text" name="keyword" placeholder="作品名"><br>
+        <input type="submit" value="検索">
+      </form>
+    </p>
+
+    <h3>ジャンルから探す</h3>
+    <p>
+      {% for genre in genres %}
+      <a href="{{url_for('genre_list', id=genre.id)}}">{{genre.name}}</a>
+      {% if not loop.last %} | {% endif %}
+      {% endfor %}
+    </p>
+
+    <h3>原作種別から探す</h3>
+    <p>
+      {% for original_type in original_types %}
+      <a href="{{url_for('original_type_list', type=original_type.type)}}">{{original_type.type}}</a>
+      {% if not loop.last %} | {% endif %}
+      {% endfor %}
+    </p>
+
+    <h3>放送媒体から探す</h3>
+    <p>
+      {% for media in broadcast_media %}
+      <a href="{{url_for('broadcast_media_detail', id=media.id)}}">{{media.name}}</a>
+      {% if not loop.last %} | {% endif %}
+      {% endfor %}
+      <br>
+      <a href="{{url_for('broadcast_media_list')}}">配信サービス一覧へ</a>
+    </p>
+
+    <h3>アーティストから探す</h3>
+    <p>
+      <a href="{{url_for('artist_search')}}">アーティスト検索へ</a>
+    </p>
+
+    <h2>高評価作品ピックアップ</h2>
+    {% for anime in recommendations %}
+    <p>
+      評価: {{anime.rating}}<br>
+      タイトル: <a href="{{url_for('anime_detail', id=anime.id)}}">{{anime.title}}</a><br>
+      制作会社: {{anime.company_name}}
+    </p>
+    {% endfor %}
+  </body>
+</html>

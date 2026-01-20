@@ -1,0 +1,34 @@
+<html lang="ja">
+  <head>
+    <meta charset="UTF-8">
+    <title>検索結果</title>
+  </head>
+  <body>
+    <h1>検索結果</h1>
+
+    <p>
+      検索キーワード: {{keyword}}
+    </p>
+
+    {% if anime_list %}
+    <p>
+      {{anime_list|length}}件の作品が見つかりました
+    </p>
+    {% for anime in anime_list %}
+    <p>
+      評価: {{anime.rating}}<br>
+      タイトル: <a href="{{url_for('anime_detail', id=anime.id)}}">{{anime.title}}</a><br>
+      制作会社: {{anime.company_name}}
+    </p>
+    {% endfor %}
+    {% else %}
+    <p>
+      該当する作品が見つかりませんでした
+    </p>
+    {% endif %}
+
+    <p>
+      <a href="{{url_for('index')}}">ホームへ戻る</a>
+    </p>
+  </body>
+</html>
